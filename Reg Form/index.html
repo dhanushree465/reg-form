@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Registration Portal | Dhanushree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">D</span>
+        <span class="brand-text">
+          <strong>Dhanushree</strong>
+          <small>Registration Portal</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          Applications Open · 2026
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-eyebrow">Online Application Form</div>
+      <h1 class="hero-title">
+        Craft your <span class="text-accent">Application</span> with precision.
+      </h1>
+      <p class="hero-subtitle">
+        Complete the registration details below. Upon submission, your formatted application summary will be generated
+        and displayed instantly.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-chip">
+          <span class="meta-label">Applicant</span>
+          <span class="meta-value" id="liveApplicantName">Dhanushree</span>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Completion</span>
+          <span class="meta-value" id="progressText">0%</span>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Skills Added</span>
+          <span class="meta-value" id="skillsCount">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Form Card -->
+    <section class="card form-card">
+      <!-- Sticky Completion Bar -->
+      <div class="progress-track" role="progressbar" aria-label="Form completion progress" aria-valuemin="0"
+        aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="card-toolbar">
+        <div class="toolbar-info">
+          <h2 class="card-title">Applicant Registration</h2>
+          <p class="card-desc">Fields marked with <span class="req">*</span> are required.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="fillDemoBtn"
+          title="Populate sample details for Dhanushree">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+          Auto-Fill Demo
+        </button>
+      </div>
+
+      <!-- Error Banner (Shown via jQuery on validation failure) -->
+      <div class="alert-banner hidden" id="formAlert" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="formAlertText">Please correct the highlighted fields before submitting.</span>
+      </div>
+
+      <form id="registrationForm" action="submit.php" method="POST" novalidate>
+        <!-- Section 1: Personal Details -->
+        <div class="form-section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <div>
+              <h3>Personal Information</h3>
+              <p>Basic identity and contact details.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="full_name">Full Name <span class="req">*</span></label>
+              <input type="text" id="full_name" name="full_name" value="Dhanushree" placeholder="Enter your full name"
+                autocomplete="name" required />
+              <span class="field-error" data-error="full_name"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="dhanushree@example.com" autocomplete="email"
+                required />
+              <span class="field-error" data-error="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Mobile Number <span class="req">*</span></label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">+91</span>
+                <input type="tel" id="phone" name="phone" placeholder="9876543210" maxlength="10" inputmode="numeric"
+                  required />
+              </div>
+              <span class="field-error" data-error="phone"></span>
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" name="dob" required />
+              <span class="field-error" data-error="dob"></span>
+            </div>
+          </div>
+
+          <div class="field field-space">
+            <label>Gender <span class="req">*</span></label>
+            <div class="pill-group" role="radiogroup" aria-label="Gender">
+              <label class="pill-option">
+                <input type="radio" name="gender" value="Female" checked required />
+                <span>Female</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="gender" value="Male" />
+                <span>Male</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="gender" value="Non-Binary" />
+                <span>Non-Binary</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="gender" value="Prefer not to say" />
+                <span>Prefer not to say</span>
+              </label>
+            </div>
+            <span class="field-error" data-error="gender"></span>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 2: Academic Details -->
+        <div class="form-section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <div>
+              <h3>Academic &amp; Program Details</h3>
+              <p>Current education track and program selection.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="program">Program / Degree <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="program" name="program" required>
+                  <option value="" disabled selected>Select a program</option>
+                  <option value="B.E. / B.Tech">B.E. / B.Tech</option>
+                  <option value="BCA">BCA</option>
+                  <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                  <option value="MCA">MCA</option>
+                  <option value="M.Tech">M.Tech</option>
+                  <option value="M.Sc. Data Science">M.Sc. Data Science</option>
+                </select>
+              </div>
+              <span class="field-error" data-error="program"></span>
+            </div>
+
+            <div class="field">
+              <label for="department">Department / Branch <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="department" name="department" required>
+                  <option value="" disabled selected>Select department</option>
+                  <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                  <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                  <option value="Artificial Intelligence & ML">Artificial Intelligence &amp; ML</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                  <option value="Cyber Security">Cyber Security</option>
+                </select>
+              </div>
+              <span class="field-error" data-error="department"></span>
+            </div>
+
+            <div class="field">
+              <label for="semester">Current Semester <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="semester" name="semester" required>
+                  <option value="" disabled selected>Select semester</option>
+                  <option value="1st Semester">1st Semester</option>
+                  <option value="2nd Semester">2nd Semester</option>
+                  <option value="3rd Semester">3rd Semester</option>
+                  <option value="4th Semester">4th Semester</option>
+                  <option value="5th Semester">5th Semester</option>
+                  <option value="6th Semester">6th Semester</option>
+                  <option value="7th Semester">7th Semester</option>
+                  <option value="8th Semester">8th Semester</option>
+                </select>
+              </div>
+              <span class="field-error" data-error="semester"></span>
+            </div>
+
+            <div class="field">
+              <label for="college">College / Institution <span class="req">*</span></label>
+              <input type="text" id="college" name="college" placeholder="Enter institution name" required />
+              <span class="field-error" data-error="college"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 3: Address & Profile -->
+        <div class="form-section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <div>
+              <h3>Address &amp; Technical Profile</h3>
+              <p>Location information and areas of interest.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="city">City <span class="req">*</span></label>
+              <input type="text" id="city" name="city" placeholder="e.g., Bengaluru" required />
+              <span class="field-error" data-error="city"></span>
+            </div>
+
+            <div class="field">
+              <label for="state">State <span class="req">*</span></label>
+              <input type="text" id="state" name="state" placeholder="e.g., Karnataka" required />
+              <span class="field-error" data-error="state"></span>
+            </div>
+
+            <div class="field">
+              <label for="pincode">PIN Code <span class="req">*</span></label>
+              <input type="text" id="pincode" name="pincode" placeholder="560001" maxlength="6" inputmode="numeric"
+                required />
+              <span class="field-error" data-error="pincode"></span>
+            </div>
+          </div>
+
+          <div class="field field-space">
+            <div class="label-row">
+              <label for="address">Full Postal Address <span class="req">*</span></label>
+              <span class="char-counter" id="addressCount">0 / 220</span>
+            </div>
+            <textarea id="address" name="address" rows="3" maxlength="220"
+              placeholder="House/Flat No., Street, Landmark, Area..." required></textarea>
+            <span class="field-error" data-error="address"></span>
+          </div>
+
+          <div class="field field-space">
+            <label>Technical Skills &amp; Interests</label>
+            <div class="chip-group">
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="HTML5 & CSS3" />
+                <span>HTML5 &amp; CSS3</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="JavaScript" />
+                <span>JavaScript</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="jQuery" />
+                <span>jQuery</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="PHP" />
+                <span>PHP</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="Python" />
+                <span>Python</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="UI/UX Design" />
+                <span>UI/UX Design</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="Cloud Computing" />
+                <span>Cloud Computing</span>
+              </label>
+              <label class="skill-chip">
+                <input type="checkbox" name="skills[]" value="SQL & Databases" />
+                <span>SQL &amp; Databases</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field field-space">
+            <div class="label-row">
+              <label for="about">Brief Statement / Goal <span class="optional">(Optional)</span></label>
+              <span class="char-counter" id="aboutCount">0 / 300</span>
+            </div>
+            <textarea id="about" name="about" rows="2" maxlength="300"
+              placeholder="Share a short note about your goals or why you're applying..."></textarea>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Declaration -->
+        <div class="declaration-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="declaration" name="declaration" value="Agreed" required />
+            <span class="custom-check" aria-hidden="true"></span>
+            <span class="check-text">
+              I hereby confirm that all the information provided above is true and accurate to the best of my knowledge.
+            </span>
+          </label>
+          <span class="field-error" data-error="declaration"></span>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary" id="resetBtn">Reset</button>
+          <div class="actions-right">
+            <button type="button" class="btn btn-outline" id="previewBtn">Preview Summary</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="btn-label">Submit Application</span>
+              <span class="btn-spinner hidden" aria-hidden="true"></span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 <strong>Dhanushree</strong> &middot; Built with HTML, CSS, JavaScript, jQuery &amp; PHP</p>
+    </footer>
+  </main>
+
+  <!-- Preview Modal (Controlled by jQuery) -->
+  <div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">Quick Review</span>
+          <h3 id="previewTitle">Application Preview</h3>
+        </div>
+        <button type="button" class="modal-close" id="closePreviewBtn" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="editAgainBtn">Edit Details</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
